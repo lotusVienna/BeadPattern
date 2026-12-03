@@ -276,7 +276,7 @@ private fun Controls(vm: BeadViewModel, onPick: () -> Unit, onSave: () -> Unit) 
     }
 
     val sizeText = if (res != null) "${vm.width} × ${res.height} 格" else "${vm.width} 格宽"
-    SliderRow("尺寸  $sizeText", vm.width.toFloat(), 8f..150f) { vm.setWidth(it.roundToInt()) }
+    SliderRow("尺寸  $sizeText", vm.width.toFloat(), 8f..150f) { vm.updateWidth(it.roundToInt()) }
 
     if (vm.palette.size > 2) {
         val shown = minOf(vm.maxColors, vm.palette.size)
@@ -284,15 +284,15 @@ private fun Controls(vm: BeadViewModel, onPick: () -> Unit, onSave: () -> Unit) 
             "最多颜色  $shown 种（色板共 ${vm.palette.size} 色）",
             shown.toFloat(),
             2f..vm.palette.size.toFloat()
-        ) { vm.setMaxColors(it.roundToInt()) }
+        ) { vm.updateMaxColors(it.roundToInt()) }
     }
 
-    SliderRow("对比度  %.1f".format(vm.contrast), vm.contrast, 0.5f..1.8f) { vm.setContrast(it) }
-    SliderRow("饱和度  %.1f".format(vm.saturation), vm.saturation, 0f..2f) { vm.setSaturation(it) }
+    SliderRow("对比度  %.1f".format(vm.contrast), vm.contrast, 0.5f..1.8f) { vm.updateContrast(it) }
+    SliderRow("饱和度  %.1f".format(vm.saturation), vm.saturation, 0f..2f) { vm.updateSaturation(it) }
 
     Row(verticalAlignment = Alignment.CenterVertically) {
         Text("白色/近白当作空白（该格不放豆）", Modifier.weight(1f))
-        Switch(checked = vm.whiteAsEmpty, onCheckedChange = { vm.setWhiteAsEmpty(it) })
+        Switch(checked = vm.whiteAsEmpty, onCheckedChange = { vm.updateWhiteAsEmpty(it) })
     }
 
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -300,7 +300,7 @@ private fun Controls(vm: BeadViewModel, onPick: () -> Unit, onSave: () -> Unit) 
         listOf(0, 10, 29, 52).forEach { n ->
             FilterChip(
                 selected = vm.boardSize == n,
-                onClick = { vm.setBoardSize(n) },
+                onClick = { vm.updateBoardSize(n) },
                 label = { Text(if (n == 0) "无" else "每 $n 格") }
             )
         }
