@@ -55,12 +55,12 @@ class BeadViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     // ---- 参数 ----
-    fun setWidth(v: Int) { width = v; schedule(true) }
-    fun setMaxColors(v: Int) { maxColors = v; schedule(true) }
-    fun setContrast(v: Float) { contrast = v; schedule(true) }
-    fun setSaturation(v: Float) { saturation = v; schedule(true) }
-    fun setWhiteAsEmpty(v: Boolean) { whiteAsEmpty = v; schedule(true) }
-    fun setBoardSize(v: Int) { boardSize = v; schedule(false) }
+    fun updateWidth(v: Int) { width = v; schedule(true) }
+    fun updateMaxColors(v: Int) { maxColors = v; schedule(true) }
+    fun updateContrast(v: Float) { contrast = v; schedule(true) }
+    fun updateSaturation(v: Float) { saturation = v; schedule(true) }
+    fun updateWhiteAsEmpty(v: Boolean) { whiteAsEmpty = v; schedule(true) }
+    fun updateBoardSize(v: Int) { boardSize = v; schedule(false) }
     fun toggleHighlight(idx: Int) { highlight = if (highlight == idx) -1 else idx; schedule(false) }
 
     fun postMessage(text: String) { message = text }
