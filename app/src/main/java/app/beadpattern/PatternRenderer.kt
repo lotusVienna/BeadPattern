@@ -165,7 +165,7 @@ object PatternRenderer {
                 cv.drawRect(x, y, x + 32f, y + 32f, fill)
                 cv.drawRect(x, y, x + 32f, y + 32f, stroke)
                 cv.drawText(
-                    "${r.palette[idx].code} ${r.palette[idx].name}  ×${r.counts[idx]}",
+                    "${r.palette[idx].label}  ×${r.counts[idx]}",
                     x + 44f,
                     y + 25f,
                     item

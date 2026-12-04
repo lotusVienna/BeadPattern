@@ -45,66 +45,14 @@ object ColorMath {
 
 class BeadColor(val code: String, val name: String, val argb: Int) {
     val lab: FloatArray = ColorMath.argbToLab(argb)
+
+    /** 名称与色号相同时只显示一次，例如 MARD 的 "A10" */
+    val label: String get() = if (name == code) code else "$code $name"
 }
 
-/**
- * 内置的是一套"通用近似色板"，色值是按常见拼豆色系估的，并不对应任何品牌的官方色号。
- * 想要和实物豆子一一对应，请在 App 里导入自己品牌的色卡 CSV（见 README）。
- */
+/** 内置色板：MARD 221 色（见 MardPalette.kt）。 */
 object DefaultPalette {
-    private fun c(code: String, name: String, rgb: Int) =
-        BeadColor(code, name, 0xFF000000.toInt() or rgb)
-
-    val colors: List<BeadColor> = listOf(
-        c("01", "白色", 0xFFFFFF),
-        c("02", "米白", 0xF5F0E1),
-        c("03", "浅灰", 0xD3D3D3),
-        c("04", "灰色", 0x9E9E9E),
-        c("05", "深灰", 0x5F5F5F),
-        c("06", "黑色", 0x1E1E1E),
-        c("07", "浅粉", 0xFADADD),
-        c("08", "粉色", 0xF7A8C4),
-        c("09", "玫红", 0xE0457B),
-        c("10", "红色", 0xD32F2F),
-        c("11", "深红", 0x8E1B2B),
-        c("12", "橙红", 0xF4511E),
-        c("13", "橙色", 0xFB8C00),
-        c("14", "浅橙", 0xFFB74D),
-        c("15", "肤色", 0xF8D5B8),
-        c("16", "浅肤色", 0xFFE3CF),
-        c("17", "焦糖肤色", 0xE0A97F),
-        c("18", "浅棕", 0xB98B5E),
-        c("19", "棕色", 0x7B4A2B),
-        c("20", "深棕", 0x4A2C1A),
-        c("21", "浅黄", 0xFFF59D),
-        c("22", "黄色", 0xFDD835),
-        c("23", "金黄", 0xF5B400),
-        c("24", "芥末黄", 0xC9A227),
-        c("25", "浅绿", 0xC5E1A5),
-        c("26", "草绿", 0x7CB342),
-        c("27", "绿色", 0x2E9E4F),
-        c("28", "深绿", 0x1B5E3A),
-        c("29", "橄榄绿", 0x6B7B3A),
-        c("30", "薄荷绿", 0xA8E6CF),
-        c("31", "青绿", 0x26A69A),
-        c("32", "浅青", 0x80DEEA),
-        c("33", "青色", 0x00ACC1),
-        c("34", "天蓝", 0x81D4FA),
-        c("35", "浅蓝", 0x64B5F6),
-        c("36", "蓝色", 0x1E88E5),
-        c("37", "深蓝", 0x1A3A8A),
-        c("38", "藏青", 0x0D1B4C),
-        c("39", "靛蓝", 0x3F51B5),
-        c("40", "浅紫", 0xD1C4E9),
-        c("41", "薰衣草", 0xB39DDB),
-        c("42", "紫色", 0x8E44AD),
-        c("43", "深紫", 0x4A235A),
-        c("44", "紫红", 0xAD1457),
-        c("45", "浅蓝灰", 0xB0BEC5),
-        c("46", "蓝灰", 0x607D8B),
-        c("47", "杏色", 0xF2C29B),
-        c("48", "酒红", 0x6D1A36)
-    )
+    val colors: List<BeadColor> by lazy { PaletteStore.parse(MARD_CSV) }
 }
 
 /**
